@@ -1,0 +1,243 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:snapshot_date",
+ "creation": "2026-12-12 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "snapshot_date",
+  "currency",
+  "cb_1",
+  "mrr",
+  "arr",
+  "counts_section",
+  "active_subscriptions",
+  "trialing_subscriptions",
+  "cb_2",
+  "paying_customers",
+  "arpu",
+  "movements_section",
+  "new_mrr",
+  "expansion_mrr",
+  "reactivation_mrr",
+  "cb_3",
+  "contraction_mrr",
+  "churned_mrr",
+  "net_new_mrr",
+  "rates_section",
+  "customer_churn_rate",
+  "revenue_churn_rate",
+  "net_revenue_retention",
+  "cb_4",
+  "ltv",
+  "quick_ratio"
+ ],
+ "fields": [
+  {
+   "fieldname": "snapshot_date",
+   "fieldtype": "Date",
+   "label": "Snapshot Date",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency"
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mrr",
+   "fieldtype": "Currency",
+   "label": "MRR",
+   "options": "currency",
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "arr",
+   "fieldtype": "Currency",
+   "label": "ARR",
+   "options": "currency",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "counts_section",
+   "fieldtype": "Section Break",
+   "label": "Customers"
+  },
+  {
+   "fieldname": "active_subscriptions",
+   "fieldtype": "Int",
+   "label": "Active Subscriptions",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "trialing_subscriptions",
+   "fieldtype": "Int",
+   "label": "Trialing Subscriptions"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "paying_customers",
+   "fieldtype": "Int",
+   "label": "Paying Customers"
+  },
+  {
+   "fieldname": "arpu",
+   "fieldtype": "Currency",
+   "label": "ARPU",
+   "options": "currency"
+  },
+  {
+   "fieldname": "movements_section",
+   "fieldtype": "Section Break",
+   "label": "Last 30 Days"
+  },
+  {
+   "fieldname": "new_mrr",
+   "fieldtype": "Currency",
+   "label": "New MRR",
+   "options": "currency"
+  },
+  {
+   "fieldname": "expansion_mrr",
+   "fieldtype": "Currency",
+   "label": "Expansion MRR",
+   "options": "currency"
+  },
+  {
+   "fieldname": "reactivation_mrr",
+   "fieldtype": "Currency",
+   "label": "Reactivation MRR",
+   "options": "currency"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contraction_mrr",
+   "fieldtype": "Currency",
+   "label": "Contraction MRR",
+   "options": "currency"
+  },
+  {
+   "fieldname": "churned_mrr",
+   "fieldtype": "Currency",
+   "label": "Churned MRR",
+   "options": "currency"
+  },
+  {
+   "fieldname": "net_new_mrr",
+   "fieldtype": "Currency",
+   "label": "Net New MRR",
+   "options": "currency"
+  },
+  {
+   "fieldname": "rates_section",
+   "fieldtype": "Section Break",
+   "label": "Rates"
+  },
+  {
+   "fieldname": "customer_churn_rate",
+   "fieldtype": "Percent",
+   "label": "Customer Churn Rate"
+  },
+  {
+   "fieldname": "revenue_churn_rate",
+   "fieldtype": "Percent",
+   "label": "Revenue Churn Rate"
+  },
+  {
+   "fieldname": "net_revenue_retention",
+   "fieldtype": "Percent",
+   "label": "Net Revenue Retention"
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ltv",
+   "fieldtype": "Currency",
+   "label": "LTV",
+   "options": "currency"
+  },
+  {
+   "fieldname": "quick_ratio",
+   "fieldtype": "Float",
+   "label": "Quick Ratio",
+   "precision": "2"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-12 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SaaS Metrics",
+ "name": "SaaS Metrics Snapshot",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "SubsBill Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "SubsBill User",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "snapshot_date",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
