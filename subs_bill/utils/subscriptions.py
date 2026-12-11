@@ -293,18 +293,20 @@ def cancel(sub, immediately: bool = False, reason: str | None = None, note: str 
 	today = getdate(today or get_today())
 	if sub.status in CLOSED:
 		frappe.throw(_("Subscription {0} is already {1}.").format(sub.name, _(sub.status)))
+	stop_now = immediately or sub.status in ("Trialing", "Paused")
+	if stop_now and sub.status not in ("Draft", "Incomplete"):
+		# the final usage invoice may reload the document, so set the cancellation fields afterwards
+		_stop_now(sub, today, _("Cancelled {0} before the end of the paid period.").format(sub.name))
 	sub.cancellation_reason = reason or sub.cancellation_reason
 	sub.cancellation_note = note or sub.cancellation_note
 	sub.cancelled_on = today
 	if sub.status in ("Draft", "Incomplete"):
 		end(sub, today, "Ended")
-		return
-	if immediately or sub.status in ("Trialing", "Paused"):
-		_stop_now(sub, today, _("Cancelled {0} before the end of the paid period.").format(sub.name))
+	elif stop_now:
 		end(sub, today, "Cancelled")
-		return
-	sub.cancel_at_period_end = 1
-	_save(sub, today)
+	else:
+		sub.cancel_at_period_end = 1
+		_save(sub, today)
 
 
 def undo_cancel(sub):
