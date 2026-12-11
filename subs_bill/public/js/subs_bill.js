@@ -1,7 +1,7 @@
 frappe.provide("subs_bill");
 
-// where the desk lives: /desk from Frappe v16, /app before
-subs_bill.desk = "/desk";
+// where the desk lives: /app before Frappe v16
+subs_bill.desk = "/app";
 
 subs_bill.COLORS = {
 	Draft: "gray",
