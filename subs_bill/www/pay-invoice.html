@@ -1,0 +1,47 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="sb-web" style="max-width: 620px;">
+	{% if invalid %}
+	<h1>{{ _("Link not valid") }}</h1>
+	<p>{{ _("This payment link is not valid any more. Please use the newest email or log in to your account.") }}</p>
+	{% else %}
+	<h1>{{ _("Invoice {0}").format(si.name) }}</h1>
+	<p class="sb-lead">{{ si.customer_name }} · {{ frappe.format(si.posting_date, "Date") }}</p>
+	{% if paid_now and due > 0 %}<div class="sb-alert green">{{ _("Thank you! We are confirming your payment; this page shows it as paid in a minute.") }}</div>{% else %}{% endif %}
+	<div class="sb-card">
+		<table class="sb-table">
+			{% for l in lines %}<tr><td>{{ l.description }}</td><td class="num">{{ frappe.format(l.amount, {"fieldtype": "Currency", "options": si.currency}) }}</td></tr>{% endfor %}
+			{% if si.discount_amount %}<tr><td>{{ _("Discount and credit") }}</td><td class="num">-{{ frappe.format(si.discount_amount, {"fieldtype": "Currency", "options": si.currency}) }}</td></tr>{% else %}{% endif %}
+			{% if si.total_taxes_and_charges %}<tr><td>{{ _("Taxes") }}</td><td class="num">{{ frappe.format(si.total_taxes_and_charges, {"fieldtype": "Currency", "options": si.currency}) }}</td></tr>{% else %}{% endif %}
+			<tr><td><strong>{{ _("Total") }}</strong></td><td class="num"><strong>{{ frappe.format(si.grand_total, {"fieldtype": "Currency", "options": si.currency}) }}</strong></td></tr>
+			<tr><td>{{ _("Still to pay") }}</td><td class="num">{{ frappe.format(due, {"fieldtype": "Currency", "options": si.currency}) }}</td></tr>
+		</table>
+		{% if due <= 0 %}
+		<p class="sb-alert green" style="margin-top: 14px;">{{ _("This invoice is paid. Thank you!") }}</p>
+		{% elif card_payments %}
+		<button id="sb-pay" class="sb-btn" style="width: 100%; margin-top: 14px;">{{ _("Pay {0} by card").format(frappe.format(due, {"fieldtype": "Currency", "options": si.currency})) }}</button>
+		<p class="sb-muted" style="margin-top: 8px;">{{ _("Your card is kept for the next invoices of this subscription.") }}</p>
+		{% else %}
+		<p class="sb-muted" style="margin-top: 14px;">{{ _("Please pay by bank transfer quoting {0}.").format(si.name) }}</p>
+		{% endif %}
+	</div>
+	{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+frappe.ready(() => {
+	$("#sb-pay").on("click", function () {
+		frappe.call({
+			method: "subs_bill.api.pay_invoice",
+			args: { invoice: {{ (invoice_name or "")|tojson }}, key: {{ (key or "")|tojson }} },
+			btn: $(this),
+			freeze: true,
+			callback: (r) => r.message && (window.location.href = r.message),
+		});
+	});
+});
+</script>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="sb-web">
+	<h1>{{ title }}</h1>
+	{% if intro %}<p class="sb-lead">{{ intro }}</p>{% else %}<p class="sb-lead"></p>{% endif %}
+	{% if intervals|length > 1 %}
+	<div class="sb-toggle">
+		{% for i in intervals %}
+		<a href="/pricing?interval={{ i }}" class="{{ 'active' if i == interval else '' }}">{{ _("Yearly") if i == "Year" else (_("Monthly") if i == "Month" else _(i)) }}</a>
+		{% endfor %}
+	</div>
+	{% else %}{% endif %}
+	{% if not plans %}
+	<p>{{ _("Plans will be listed here soon.") }}</p>
+	{% else %}
+	<div class="sb-plans">
+		{% for p in plans %}
+		<div class="sb-plan {{ 'featured' if p.featured else '' }}">
+			{% if p.featured %}<span class="sb-badge green" style="align-self: flex-start;">{{ _("Most popular") }}</span>{% else %}{% endif %}
+			<h3>{{ p.title }}</h3>
+			<div class="sb-muted">{{ p.tagline or "" }}</div>
+			<div class="sb-price">{{ p.price }}</div>
+			<div class="sb-per">{{ p.per }}</div>
+			{% if p.trial_days %}<div class="sb-per">{{ _("{0}-day free trial").format(p.trial_days) }}</div>{% else %}{% endif %}
+			{% if p.setup_fee %}<div class="sb-per">{{ _("plus a one-time setup fee of {0}").format(p.setup_fee) }}</div>{% else %}{% endif %}
+			<ul>{% for f in p.features %}<li>{{ f }}</li>{% endfor %}</ul>
+			{% if signup_open %}
+			<a class="sb-btn {{ '' if p.featured else 'light' }}" href="/subscribe?plan={{ p.name|urlencode }}">{{ _("Start free trial") if p.trial_days else _("Subscribe") }}</a>
+			{% else %}
+			<a class="sb-btn light" href="/contact">{{ _("Contact us") }}</a>
+			{% endif %}
+		</div>
+		{% endfor %}
+	</div>
+	{% endif %}
+</div>
+{% endblock %}
