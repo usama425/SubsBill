@@ -1,0 +1,34 @@
+/* SubsBill portal: pricing table, subscriptions and payment pages */
+.sb-web { max-width: 1040px; margin: 0 auto; padding: 24px 0 48px; }
+.sb-web h1 { font-size: 30px; font-weight: 700; margin-bottom: 6px; }
+.sb-lead { color: var(--text-muted, #6b7280); margin-bottom: 26px; }
+.sb-toggle { display: inline-flex; border: 1px solid #d1d5db; border-radius: 999px; padding: 3px; margin-bottom: 24px; }
+.sb-toggle a { padding: 6px 16px; border-radius: 999px; color: inherit; text-decoration: none; font-size: 14px; }
+.sb-toggle a.active { background: #0f766e; color: #fff; }
+.sb-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.sb-plan { border: 1px solid #e5e7eb; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; background: #fff; }
+.sb-plan.featured { border: 2px solid #0f766e; box-shadow: 0 8px 24px rgba(15, 118, 110, .12); }
+.sb-plan h3 { font-size: 18px; font-weight: 700; margin: 0 0 4px; }
+.sb-plan .sb-price { font-size: 32px; font-weight: 800; margin: 12px 0 2px; }
+.sb-plan .sb-per { color: #6b7280; font-size: 13px; }
+.sb-plan ul { list-style: none; padding: 0; margin: 16px 0; flex: 1; }
+.sb-plan li { padding: 4px 0 4px 22px; position: relative; font-size: 14px; }
+.sb-plan li::before { content: "✓"; position: absolute; left: 0; color: #0f766e; font-weight: 700; }
+.sb-btn { display: inline-block; text-align: center; background: #0f766e; color: #fff !important; border: 0; border-radius: 8px; padding: 10px 16px; font-weight: 600; text-decoration: none !important; cursor: pointer; }
+.sb-btn.light { background: #f3f4f6; color: #111827 !important; }
+.sb-btn.danger { background: #fee2e2; color: #991b1b !important; }
+.sb-card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; background: #fff; }
+.sb-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; }
+.sb-badge { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; background: #f3f4f6; }
+.sb-badge.green { background: #dcfce7; color: #166534; }
+.sb-badge.orange { background: #ffedd5; color: #9a3412; }
+.sb-badge.red { background: #fee2e2; color: #991b1b; }
+.sb-badge.blue { background: #dbeafe; color: #1e40af; }
+.sb-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.sb-table th, .sb-table td { padding: 8px 10px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+.sb-table .num { text-align: right; }
+.sb-muted { color: #6b7280; }
+.sb-alert { border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; background: #fef3c7; color: #92400e; }
+.sb-alert.green { background: #dcfce7; color: #166534; }
+.sb-meter { height: 8px; background: #e5e7eb; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+.sb-meter > div { height: 100%; background: #0f766e; }
