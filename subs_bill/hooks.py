@@ -21,6 +21,8 @@ app_include_css = "/assets/subs_bill/css/subs_bill.css"
 app_include_js = "/assets/subs_bill/js/subs_bill.js"
 web_include_css = "/assets/subs_bill/css/subs_bill_web.css"
 
+doctype_js = {"Sales Invoice": "public/js/sales_invoice.js"}
+
 # Installation
 after_install = "subs_bill.install.after_install"
 after_migrate = "subs_bill.install.after_migrate"
