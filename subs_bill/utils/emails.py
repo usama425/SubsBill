@@ -24,7 +24,7 @@ def _recipient(subscription: str) -> str | None:
 
 def _send(subscription: str, template: str, subject: str, args: dict, reference=None, attach_invoice=None):
 	recipient = _recipient(subscription)
-	if not recipient:
+	if not recipient or frappe.flags.mute_emails:
 		return False
 	args = {
 		"brand": brand_name(),
