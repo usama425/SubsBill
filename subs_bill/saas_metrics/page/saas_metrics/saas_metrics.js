@@ -27,9 +27,9 @@ subs_bill.MetricsBoard = class MetricsBoard {
 		const sign = (v) => (v > 0 ? "green" : v < 0 ? "red" : "");
 		this.$root.html(`
 			<div class="sb-kpis">
-				${kpi(__("MRR"), money(k.mrr), "blue", "#query-report/SaaS Metrics Trend")}
+				${kpi(__("MRR"), money(k.mrr), "blue", `${subs_bill.desk}/query-report/SaaS%20Metrics%20Trend`)}
 				${kpi(__("ARR"), money(k.arr), "")}
-				${kpi(__("Net new MRR, 30 days"), money(k.net_new), sign(k.net_new), "#query-report/SaaS MRR Movements")}
+				${kpi(__("Net new MRR, 30 days"), money(k.net_new), sign(k.net_new), `${subs_bill.desk}/query-report/SaaS%20MRR%20Movements`)}
 				${kpi(__("Paying customers"), k.customers, "")}
 				${kpi(__("ARPU"), money(k.arpu), "")}
 				${kpi(__("Customer churn, 30 days"), subs_bill.pct(k.customer_churn), k.customer_churn > 5 ? "red" : "green")}
@@ -41,7 +41,7 @@ subs_bill.MetricsBoard = class MetricsBoard {
 				${kpi(__("Trialing"), k.trialing, "blue", list("status=Trialing"))}
 				${kpi(__("Past due"), k.past_due, k.past_due ? "orange" : "green", list("status=Past%20Due"))}
 				${kpi(__("Open dunning"), `${k.dunning_cases} · ${money(k.dunning_amount)}`, k.dunning_cases ? "orange" : "green", `${subs_bill.url("SaaS Dunning Case")}?status=Open`)}
-				${kpi(__("Failed payments, 30 days"), k.failed_30d, k.failed_30d ? "red" : "green", "#query-report/SaaS Failed Payments")}
+				${kpi(__("Failed payments, 30 days"), k.failed_30d, k.failed_30d ? "red" : "green", `${subs_bill.desk}/query-report/SaaS%20Failed%20Payments`)}
 			</div>
 			<div class="sb-panel"><h5>${__("MRR movements, last 12 months")}</h5><div class="sb-chart"></div></div>
 			<div class="sb-grid-2">
