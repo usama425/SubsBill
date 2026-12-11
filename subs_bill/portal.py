@@ -247,3 +247,164 @@ def change_plan(sub, new_plan: str, quantity=None) -> dict:
 		"sales_invoice": doc.sales_invoice,
 		"effective_date": doc.effective_date,
 	}
+
+
+# ---------------------------------------------------------------- page contexts
+def pricing_context(interval: str | None = None) -> dict:
+	plans = frappe.get_all(
+		"SaaS Plan",
+		filters={"show_on_pricing_page": 1, "is_active": 1},
+		fields=[
+			"name",
+			"product",
+			"billing_interval",
+			"featured",
+			"tagline",
+			"features",
+			"display_order",
+			"trial_days",
+		],
+		order_by="display_order, monthly_equivalent",
+	)
+	intervals = sorted(
+		{p.billing_interval for p in plans}, key=lambda i: ("Day", "Week", "Month", "Year").index(i)
+	)
+	chosen = (
+		interval
+		if interval in intervals
+		else ("Month" if "Month" in intervals else (intervals[0] if intervals else None))
+	)
+	cards = []
+	for row in plans:
+		if row.billing_interval != chosen:
+			continue
+		p = get_plan(row.name)
+		price, per = price_text(p)
+		cards.append(
+			{
+				"name": row.name,
+				"title": p.plan_name,
+				"product": p.product,
+				"tagline": row.tagline,
+				"featured": row.featured,
+				"price": price,
+				"per": per,
+				"trial_days": row.trial_days,
+				"setup_fee": frappe.format(p.setup_fee, {"fieldtype": "Currency", "options": p.currency})
+				if p.setup_fee
+				else None,
+				"features": [f.strip() for f in (row.features or "").splitlines() if f.strip()],
+			}
+		)
+	return {
+		"plans": cards,
+		"intervals": intervals,
+		"interval": chosen,
+		"title": setting("pricing_title") or _("Pricing"),
+		"intro": setting("pricing_intro"),
+		"signup_open": bool(setting("allow_signup")),
+	}
+
+
+def subscribe_context(plan: str) -> dict:
+	p = pricing_plan(plan)
+	price, per = price_text(p)
+	return {
+		"plan": p,
+		"price": price,
+		"per": per,
+		"asks_quantity": p.usage_type == "Licensed" and p.pricing_model != "Flat",
+		"quote": quote(plan, max(p.min_quantity or 1, 1)),
+	}
+
+
+def my_subscriptions_context() -> dict:
+	from subs_bill.utils.billing import preview
+	from subs_bill.utils.emails import pay_url
+	from subs_bill.utils.usage import period_usage
+
+	customers = customers_for_user()
+	subs = []
+	for name in frappe.get_all(
+		"SaaS Subscription",
+		filters={"customer": ("in", customers or [""]), "status": ("!=", "Draft")},
+		order_by="creation desc",
+		pluck="name",
+	):
+		sub = frappe.get_doc("SaaS Subscription", name)
+		live = sub.status in LIVE
+		product = get_plan(sub.items[0].plan).product
+		options = []
+		if live:
+			options = [
+				{"name": p.name, "label": p.plan_name}
+				for p in frappe.get_all(
+					"SaaS Plan",
+					{
+						"product": product,
+						"is_active": 1,
+						"show_on_pricing_page": 1,
+						"currency": sub.currency,
+						"billing_interval": sub.billing_interval,
+					},
+					["name", "plan_name"],
+					order_by="display_order, monthly_equivalent",
+				)
+			]
+		subs.append(
+			{
+				"doc": sub,
+				"live": live,
+				"preview": preview(sub) if live else None,
+				"usage": period_usage(sub.name, sub.current_period_start, sub.current_period_end)
+				if live and sub.current_period_start
+				else [],
+				"card": frappe.db.get_value("SaaS Payment Method", sub.payment_method, "title")
+				if sub.payment_method
+				else None,
+				"plans": options,
+				"current_licensed": next(
+					(r for r in sub.items if get_plan(r.plan).usage_type == "Licensed"), None
+				),
+			}
+		)
+	invoices = frappe.get_all(
+		"Sales Invoice",
+		filters={"customer": ("in", customers or [""]), "docstatus": 1, "saas_subscription": ("is", "set")},
+		fields=[
+			"name",
+			"posting_date",
+			"grand_total",
+			"outstanding_amount",
+			"currency",
+			"status",
+			"saas_period_start",
+			"saas_period_end",
+		],
+		order_by="posting_date desc",
+		limit=24,
+	)
+	for inv in invoices:
+		inv["pay_url"] = pay_url(inv.name) if flt(inv.outstanding_amount) > 0 else None
+	reasons = frappe.get_all("SaaS Cancellation Reason", {"is_voluntary": 1}, pluck="name", order_by="name")
+	return {"subscriptions": subs, "invoices": invoices, "reasons": reasons, "has_customer": bool(customers)}
+
+
+def pay_context(invoice: str, key: str) -> dict:
+	import hmac
+
+	from subs_bill.utils.emails import invoice_key
+	from subs_bill.utils.payments import amount_due
+
+	if not invoice or not hmac.compare_digest(invoice_key(invoice), key or ""):
+		return {"invalid": True}
+	si = frappe.get_doc("Sales Invoice", invoice)
+	if si.docstatus != 1:
+		return {"invalid": True}
+	return {
+		"invalid": False,
+		"si": si,
+		"due": amount_due(si),
+		"lines": [{"description": r.description, "amount": r.amount} for r in si.items],
+		"card_payments": bool(setting("stripe_enabled")),
+	}

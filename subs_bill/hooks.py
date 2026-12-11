@@ -44,3 +44,8 @@ ignore_links_on_delete = ["SaaS Usage Record", "SaaS Payment Attempt", "SaaS Cre
 scheduler_events = {
 	"daily": ["subs_bill.tasks.daily"],
 }
+
+# The customer side
+portal_menu_items = [
+	{"title": "My Subscriptions", "route": "/my-subscriptions", "role": "Customer"},
+]

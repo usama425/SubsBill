@@ -1,0 +1,65 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="sb-web" style="max-width: 560px;">
+	<h1>{{ plan.plan_name }}</h1>
+	<p class="sb-lead">{{ price }} {{ per }}</p>
+	<div class="sb-card">
+		{% if asks_quantity %}
+		<label for="sb-qty">{{ _("How many seats?") }}</label>
+		<input id="sb-qty" class="form-control" type="number" min="{{ plan.min_quantity or 1 }}" {% if plan.max_quantity %}max="{{ plan.max_quantity }}"{% else %}{% endif %} value="{{ (plan.min_quantity or 1)|int }}">
+		{% else %}{% endif %}
+		<label for="sb-coupon" style="margin-top: 12px;">{{ _("Coupon (optional)") }}</label>
+		<input id="sb-coupon" class="form-control" type="text" autocomplete="off">
+		<div id="sb-coupon-msg" class="sb-muted" style="margin-top: 4px;"></div>
+		<table class="sb-table" style="margin-top: 16px;">
+			<tr><td>{{ _("Per") }} <span id="sb-per">{{ quote.per }}</span></td><td class="num" id="sb-amount"></td></tr>
+			<tr id="sb-discount-row" style="display: none;"><td>{{ _("Coupon") }}</td><td class="num" id="sb-discount"></td></tr>
+			{% if quote.setup_fee %}<tr><td>{{ _("One-time setup fee") }}</td><td class="num" id="sb-setup"></td></tr>{% else %}{% endif %}
+		</table>
+		{% if quote.trial_days %}
+		<p class="sb-alert green" style="margin-top: 14px;">{{ _("Free for {0} days. We save your card now and charge it when the trial ends. Cancel any time before that.").format(quote.trial_days) }}</p>
+		{% else %}
+		<p class="sb-muted" style="margin-top: 14px;">{{ _("We save your card now and charge the first invoice right away. Taxes are added on the invoice.") }}</p>
+		{% endif %}
+		<button id="sb-go" class="sb-btn" style="width: 100%;">{{ _("Continue to payment") }}</button>
+	</div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+frappe.ready(() => {
+	const plan = {{ plan.name|tojson }};
+	const qty = () => parseFloat($("#sb-qty").val() || 1);
+	const money = (v, c) => format_currency(v, c);
+	const refresh = () => {
+		frappe.call({
+			method: "subs_bill.api.pricing_quote",
+			args: { plan, quantity: qty(), coupon: $("#sb-coupon").val() },
+			callback(r) {
+				const q = r.message;
+				$("#sb-amount").text(money(q.amount, q.currency));
+				$("#sb-setup").text(money(q.setup_fee, q.currency));
+				$("#sb-discount-row").toggle(!!q.discount);
+				$("#sb-discount").text("-" + money(q.discount, q.currency));
+				$("#sb-coupon-msg").text(q.coupon_problem || ($("#sb-coupon").val() && q.discount ? {{ _("Coupon applied.")|tojson }} : ""));
+			},
+		});
+	};
+	$("#sb-qty, #sb-coupon").on("change", refresh);
+	refresh();
+	$("#sb-go").on("click", function () {
+		frappe.call({
+			method: "subs_bill.api.start_checkout",
+			args: { plan, quantity: qty(), coupon: $("#sb-coupon").val() },
+			btn: $(this),
+			freeze: true,
+			callback(r) {
+				if (r.message) window.location.href = r.message;
+			},
+		});
+	});
+});
+</script>
+{% endblock %}
