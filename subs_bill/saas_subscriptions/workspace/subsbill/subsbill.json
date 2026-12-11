@@ -1,0 +1,471 @@
+{
+ "charts": [
+  {
+   "chart_name": "SaaS New Subscriptions",
+   "label": "SaaS New Subscriptions"
+  },
+  {
+   "chart_name": "SaaS MRR Trend",
+   "label": "SaaS MRR Trend"
+  },
+  {
+   "chart_name": "SaaS Subscriptions by Status",
+   "label": "SaaS Subscriptions by Status"
+  },
+  {
+   "chart_name": "SaaS Invoiced Revenue",
+   "label": "SaaS Invoiced Revenue"
+  }
+ ],
+ "content": "[{\"id\": \"sbw0000000\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Subscriptions Today</b></span>\", \"col\": 12}}, {\"id\": \"sbw0000001\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"SaaS MRR\", \"col\": 4}}, {\"id\": \"sbw0000002\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"SaaS Active Subscriptions\", \"col\": 4}}, {\"id\": \"sbw0000003\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"SaaS Trialing Subscriptions\", \"col\": 4}}, {\"id\": \"sbw0000004\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"SaaS Past Due Subscriptions\", \"col\": 4}}, {\"id\": \"sbw0000005\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"SaaS Open Dunning Cases\", \"col\": 4}}, {\"id\": \"sbw0000006\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"SaaS Failed Payments\", \"col\": 4}}, {\"id\": \"sbw0000007\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"sbw0000008\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"SaaS Metrics\", \"col\": 3}}, {\"id\": \"sbw0000009\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Subscriptions\", \"col\": 3}}, {\"id\": \"sbw0000010\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Plans\", \"col\": 3}}, {\"id\": \"sbw0000011\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Billing Runs\", \"col\": 3}}, {\"id\": \"sbw0000012\", \"type\": \"chart\", \"data\": {\"chart_name\": \"SaaS New Subscriptions\", \"col\": 6}}, {\"id\": \"sbw0000013\", \"type\": \"chart\", \"data\": {\"chart_name\": \"SaaS MRR Trend\", \"col\": 6}}, {\"id\": \"sbw0000014\", \"type\": \"chart\", \"data\": {\"chart_name\": \"SaaS Subscriptions by Status\", \"col\": 6}}, {\"id\": \"sbw0000015\", \"type\": \"chart\", \"data\": {\"chart_name\": \"SaaS Invoiced Revenue\", \"col\": 6}}, {\"id\": \"sbw0000016\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"sbw0000017\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Everything Else</b></span>\", \"col\": 12}}, {\"id\": \"sbw0000018\", \"type\": \"card\", \"data\": {\"card_name\": \"Subscriptions\", \"col\": 4}}, {\"id\": \"sbw0000019\", \"type\": \"card\", \"data\": {\"card_name\": \"Catalog\", \"col\": 4}}, {\"id\": \"sbw0000020\", \"type\": \"card\", \"data\": {\"card_name\": \"Billing\", \"col\": 4}}, {\"id\": \"sbw0000021\", \"type\": \"card\", \"data\": {\"card_name\": \"Payments\", \"col\": 4}}, {\"id\": \"sbw0000022\", \"type\": \"card\", \"data\": {\"card_name\": \"Metrics\", \"col\": 4}}, {\"id\": \"sbw0000023\", \"type\": \"card\", \"data\": {\"card_name\": \"Operations\", \"col\": 4}}, {\"id\": \"sbw0000024\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "creation": "2026-12-12 10:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "income",
+ "idx": 0,
+ "indicator_color": "",
+ "is_hidden": 0,
+ "label": "SubsBill",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Subscriptions",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Subscription",
+   "link_count": 0,
+   "link_to": "SaaS Subscription",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Subscription Change",
+   "link_count": 0,
+   "link_to": "SaaS Subscription Change",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Usage Record",
+   "link_count": 0,
+   "link_to": "SaaS Usage Record",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Customer",
+   "link_count": 0,
+   "link_to": "Customer",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Catalog",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Product",
+   "link_count": 0,
+   "link_to": "SaaS Product",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Plan",
+   "link_count": 0,
+   "link_to": "SaaS Plan",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Meter",
+   "link_count": 0,
+   "link_to": "SaaS Meter",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Coupon",
+   "link_count": 0,
+   "link_to": "SaaS Coupon",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Billing",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Billing Run",
+   "link_count": 0,
+   "link_to": "SaaS Billing Run",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Sales Invoice",
+   "link_count": 0,
+   "link_to": "Sales Invoice",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Pending Charge",
+   "link_count": 0,
+   "link_to": "SaaS Pending Charge",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Credit Entry",
+   "link_count": 0,
+   "link_to": "SaaS Credit Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Payments",
+   "link_count": 4,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Payment Attempt",
+   "link_count": 0,
+   "link_to": "SaaS Payment Attempt",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Dunning Case",
+   "link_count": 0,
+   "link_to": "SaaS Dunning Case",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Payment Method",
+   "link_count": 0,
+   "link_to": "SaaS Payment Method",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Webhook Event",
+   "link_count": 0,
+   "link_to": "SaaS Webhook Event",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Metrics",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "MRR Movements",
+   "link_count": 0,
+   "link_to": "SaaS MRR Movements",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Metrics Trend",
+   "link_count": 0,
+   "link_to": "SaaS Metrics Trend",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Cohort Retention",
+   "link_count": 0,
+   "link_to": "SaaS Cohort Retention",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Revenue by Plan",
+   "link_count": 0,
+   "link_to": "SaaS Revenue by Plan",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Churn Analysis",
+   "link_count": 0,
+   "link_to": "SaaS Churn Analysis",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Operations",
+   "link_count": 5,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Upcoming Renewals",
+   "link_count": 0,
+   "link_to": "SaaS Upcoming Renewals",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Usage by Customer",
+   "link_count": 0,
+   "link_to": "SaaS Usage by Customer",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "Failed Payments",
+   "link_count": 0,
+   "link_to": "SaaS Failed Payments",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "MRR Movement",
+   "link_count": 0,
+   "link_to": "SaaS MRR Movement",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Metrics Snapshot",
+   "link_count": 0,
+   "link_to": "SaaS Metrics Snapshot",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 3,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "SubsBill Settings",
+   "link_count": 0,
+   "link_to": "SubsBill Settings",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Dunning Policy",
+   "link_count": 0,
+   "link_to": "SaaS Dunning Policy",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Cancellation Reason",
+   "link_count": 0,
+   "link_to": "SaaS Cancellation Reason",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-12 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SaaS Subscriptions",
+ "name": "SubsBill",
+ "number_cards": [
+  {
+   "label": "SaaS MRR",
+   "number_card_name": "SaaS MRR"
+  },
+  {
+   "label": "SaaS Active Subscriptions",
+   "number_card_name": "SaaS Active Subscriptions"
+  },
+  {
+   "label": "SaaS Trialing Subscriptions",
+   "number_card_name": "SaaS Trialing Subscriptions"
+  },
+  {
+   "label": "SaaS Past Due Subscriptions",
+   "number_card_name": "SaaS Past Due Subscriptions"
+  },
+  {
+   "label": "SaaS Open Dunning Cases",
+   "number_card_name": "SaaS Open Dunning Cases"
+  },
+  {
+   "label": "SaaS Failed Payments",
+   "number_card_name": "SaaS Failed Payments"
+  }
+ ],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "SubsBill Manager"
+  },
+  {
+   "role": "SubsBill User"
+  },
+  {
+   "role": "Accounts Manager"
+  }
+ ],
+ "sequence_id": 23.0,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "doc_view": "",
+   "label": "SaaS Metrics",
+   "link_to": "saas-metrics",
+   "stats_filter": "",
+   "type": "Page"
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "label": "Subscriptions",
+   "link_to": "SaaS Subscription",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Plans",
+   "link_to": "SaaS Plan",
+   "stats_filter": "",
+   "type": "DocType"
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "label": "Billing Runs",
+   "link_to": "SaaS Billing Run",
+   "stats_filter": "",
+   "type": "DocType"
+  }
+ ],
+ "title": "SubsBill"
+}

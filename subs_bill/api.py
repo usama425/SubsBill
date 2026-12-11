@@ -232,6 +232,16 @@ def dashboard():
 	return dashboard_data()
 
 
+@frappe.whitelist()
+def mrr_card(filters=None):
+	"""Number card: MRR in the company currency, from the movement ledger."""
+	from subs_bill.utils.metrics import movements
+
+	frappe.has_permission("SaaS Subscription", "read", throw=True)
+	mrr = sum(calc.customer_mrr(movements(), getdate(frappe.utils.nowdate())).values())
+	return {"value": calc.money(mrr), "fieldtype": "Currency"}
+
+
 # ---------------------------------------------------------------- usage API
 def _api_user_allowed() -> bool:
 	key = frappe.get_request_header("X-SubsBill-Key")
