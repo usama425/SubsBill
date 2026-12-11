@@ -1,0 +1,210 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:coupon_code",
+ "creation": "2026-12-12 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "coupon_code",
+  "coupon_name",
+  "is_active",
+  "cb_1",
+  "valid_from",
+  "valid_until",
+  "max_redemptions",
+  "times_redeemed",
+  "discount_section",
+  "discount_type",
+  "percent_off",
+  "amount_off",
+  "currency",
+  "cb_2",
+  "duration",
+  "duration_cycles",
+  "plans_section",
+  "plans"
+ ],
+ "fields": [
+  {
+   "fieldname": "coupon_code",
+   "fieldtype": "Data",
+   "label": "Coupon Code",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "coupon_name",
+   "fieldtype": "Data",
+   "label": "Coupon Name",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "valid_from",
+   "fieldtype": "Date",
+   "label": "Valid From"
+  },
+  {
+   "fieldname": "valid_until",
+   "fieldtype": "Date",
+   "label": "Valid Until"
+  },
+  {
+   "fieldname": "max_redemptions",
+   "fieldtype": "Int",
+   "label": "Max Redemptions",
+   "description": "Empty means no limit."
+  },
+  {
+   "fieldname": "times_redeemed",
+   "fieldtype": "Int",
+   "label": "Times Redeemed",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "discount_section",
+   "fieldtype": "Section Break",
+   "label": "Discount"
+  },
+  {
+   "fieldname": "discount_type",
+   "fieldtype": "Select",
+   "label": "Discount Type",
+   "options": "Percent\nAmount",
+   "default": "Percent",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "percent_off",
+   "fieldtype": "Percent",
+   "label": "Percent Off",
+   "depends_on": "eval:doc.discount_type=='Percent'"
+  },
+  {
+   "fieldname": "amount_off",
+   "fieldtype": "Currency",
+   "label": "Amount Off",
+   "options": "currency",
+   "depends_on": "eval:doc.discount_type=='Amount'"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "depends_on": "eval:doc.discount_type=='Amount'",
+   "mandatory_depends_on": "eval:doc.discount_type=='Amount'"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "duration",
+   "fieldtype": "Select",
+   "label": "Duration",
+   "options": "Once\nRepeating\nForever",
+   "default": "Once",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Once: the first invoice. Repeating: a number of invoices. Forever: every invoice."
+  },
+  {
+   "fieldname": "duration_cycles",
+   "fieldtype": "Int",
+   "label": "For (invoices)",
+   "depends_on": "eval:doc.duration=='Repeating'",
+   "mandatory_depends_on": "eval:doc.duration=='Repeating'"
+  },
+  {
+   "fieldname": "plans_section",
+   "fieldtype": "Section Break",
+   "label": "Plans"
+  },
+  {
+   "fieldname": "plans",
+   "fieldtype": "Table MultiSelect",
+   "label": "Only for Plans",
+   "options": "SaaS Coupon Plan",
+   "description": "Empty means every plan."
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-12 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SaaS Catalog",
+ "name": "SaaS Coupon",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "SubsBill Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "SubsBill User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

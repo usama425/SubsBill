@@ -1,0 +1,384 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-12 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "general_tab",
+  "brand_name",
+  "company",
+  "cb_1",
+  "default_currency",
+  "support_email",
+  "billing_tab",
+  "invoice_section",
+  "submit_invoices",
+  "payment_terms_days",
+  "cost_center",
+  "taxes_and_charges",
+  "cb_2",
+  "one_off_item",
+  "proration_item",
+  "max_catch_up",
+  "changes_section",
+  "proration_behavior",
+  "downgrade_timing",
+  "cb_3",
+  "credit_unused_time",
+  "default_dunning_policy",
+  "stripe_tab",
+  "stripe_enabled",
+  "stripe_publishable_key",
+  "stripe_secret_key",
+  "stripe_webhook_secret",
+  "cb_4",
+  "stripe_account",
+  "mode_of_payment",
+  "statement_descriptor",
+  "api_tab",
+  "usage_api_key",
+  "notify_tab",
+  "email_invoices",
+  "email_receipts",
+  "trial_reminder_days",
+  "cb_6",
+  "renewal_reminder_days",
+  "card_expiry_reminders",
+  "notify_managers",
+  "portal_tab",
+  "allow_signup",
+  "pricing_title",
+  "pricing_intro",
+  "cb_7",
+  "customer_group",
+  "territory"
+ ],
+ "fields": [
+  {
+   "fieldname": "general_tab",
+   "fieldtype": "Tab Break",
+   "label": "General"
+  },
+  {
+   "fieldname": "brand_name",
+   "fieldtype": "Data",
+   "label": "Brand Name",
+   "reqd": 1,
+   "default": "SubsBill"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "default_currency",
+   "fieldtype": "Link",
+   "label": "Default Currency",
+   "options": "Currency",
+   "description": "New plans and subscriptions start with this currency. Empty means the company currency."
+  },
+  {
+   "fieldname": "support_email",
+   "fieldtype": "Data",
+   "label": "Support Email",
+   "options": "Email",
+   "description": "Shown on the portal and in emails to customers."
+  },
+  {
+   "fieldname": "billing_tab",
+   "fieldtype": "Tab Break",
+   "label": "Billing"
+  },
+  {
+   "fieldname": "invoice_section",
+   "fieldtype": "Section Break",
+   "label": "Invoices"
+  },
+  {
+   "fieldname": "submit_invoices",
+   "fieldtype": "Check",
+   "label": "Submit Invoices",
+   "default": "1",
+   "description": "Leave off to review drafts first; cards are only charged for submitted invoices."
+  },
+  {
+   "fieldname": "payment_terms_days",
+   "fieldtype": "Int",
+   "label": "Invoices Due after (days)",
+   "default": "0"
+  },
+  {
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "fieldname": "taxes_and_charges",
+   "fieldtype": "Link",
+   "label": "Sales Taxes Template",
+   "options": "Sales Taxes and Charges Template"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "one_off_item",
+   "fieldtype": "Link",
+   "label": "Item for One-off Charges",
+   "options": "Item",
+   "description": "Used for setup fees and manual charges when the plan has no item of its own."
+  },
+  {
+   "fieldname": "proration_item",
+   "fieldtype": "Link",
+   "label": "Item for Proration Lines",
+   "options": "Item",
+   "description": "Empty means the plan's item."
+  },
+  {
+   "fieldname": "max_catch_up",
+   "fieldtype": "Int",
+   "label": "Bill at Most (cycles per subscription and run)",
+   "default": "3",
+   "description": "A subscription that was not billed for a while catches up this many periods per run."
+  },
+  {
+   "fieldname": "changes_section",
+   "fieldtype": "Section Break",
+   "label": "Plan Changes"
+  },
+  {
+   "fieldname": "proration_behavior",
+   "fieldtype": "Select",
+   "label": "Mid-Cycle Upgrades",
+   "options": "Invoice Immediately\nAdd to Next Invoice\nNone",
+   "default": "Invoice Immediately"
+  },
+  {
+   "fieldname": "downgrade_timing",
+   "fieldtype": "Select",
+   "label": "Downgrades Take Effect",
+   "options": "At Period End\nImmediately",
+   "default": "At Period End"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "credit_unused_time",
+   "fieldtype": "Check",
+   "label": "Credit Unused Time",
+   "default": "1",
+   "description": "Downgrades and immediate cancellations give the customer credit for the rest of the paid period. The credit comes off later invoices."
+  },
+  {
+   "fieldname": "default_dunning_policy",
+   "fieldtype": "Link",
+   "label": "Default Dunning Policy",
+   "options": "SaaS Dunning Policy"
+  },
+  {
+   "fieldname": "stripe_tab",
+   "fieldtype": "Tab Break",
+   "label": "Stripe"
+  },
+  {
+   "fieldname": "stripe_enabled",
+   "fieldtype": "Check",
+   "label": "Take Card Payments with Stripe"
+  },
+  {
+   "fieldname": "stripe_publishable_key",
+   "fieldtype": "Data",
+   "label": "Stripe Publishable Key",
+   "depends_on": "eval:doc.stripe_enabled"
+  },
+  {
+   "fieldname": "stripe_secret_key",
+   "fieldtype": "Password",
+   "label": "Stripe Secret Key",
+   "depends_on": "eval:doc.stripe_enabled"
+  },
+  {
+   "fieldname": "stripe_webhook_secret",
+   "fieldtype": "Password",
+   "label": "Stripe Webhook Secret",
+   "depends_on": "eval:doc.stripe_enabled",
+   "description": "From the webhook endpoint in the Stripe dashboard. Point it at /api/method/subs_bill.api.stripe_webhook and send checkout.session.completed, setup_intent.succeeded, payment_intent.succeeded, payment_intent.payment_failed, payment_method.detached and charge.refunded."
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "stripe_account",
+   "fieldtype": "Link",
+   "label": "Stripe Clearing Account",
+   "options": "Account",
+   "depends_on": "eval:doc.stripe_enabled",
+   "description": "Bank or clearing account that card payments are received into."
+  },
+  {
+   "fieldname": "mode_of_payment",
+   "fieldtype": "Link",
+   "label": "Mode Of Payment",
+   "options": "Mode of Payment",
+   "depends_on": "eval:doc.stripe_enabled"
+  },
+  {
+   "fieldname": "statement_descriptor",
+   "fieldtype": "Data",
+   "label": "Statement Descriptor",
+   "depends_on": "eval:doc.stripe_enabled",
+   "description": "Up to 22 characters shown on card statements."
+  },
+  {
+   "fieldname": "api_tab",
+   "fieldtype": "Tab Break",
+   "label": "Usage API"
+  },
+  {
+   "fieldname": "usage_api_key",
+   "fieldtype": "Password",
+   "label": "Usage API Key",
+   "description": "Send it in the X-SubsBill-Key header to /api/method/subs_bill.api.record_usage. API keys of Frappe users with the SubsBill User role work too."
+  },
+  {
+   "fieldname": "notify_tab",
+   "fieldtype": "Tab Break",
+   "label": "Notifications"
+  },
+  {
+   "fieldname": "email_invoices",
+   "fieldtype": "Check",
+   "label": "Email Invoices",
+   "default": "1"
+  },
+  {
+   "fieldname": "email_receipts",
+   "fieldtype": "Check",
+   "label": "Email Payment Receipts",
+   "default": "1"
+  },
+  {
+   "fieldname": "trial_reminder_days",
+   "fieldtype": "Int",
+   "label": "Remind before a Trial Ends (days)",
+   "default": "3"
+  },
+  {
+   "fieldname": "cb_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "renewal_reminder_days",
+   "fieldtype": "Int",
+   "label": "Remind before Yearly Renewals (days)",
+   "default": "7"
+  },
+  {
+   "fieldname": "card_expiry_reminders",
+   "fieldtype": "Check",
+   "label": "Warn about Expiring Cards",
+   "default": "1"
+  },
+  {
+   "fieldname": "notify_managers",
+   "fieldtype": "Check",
+   "label": "Tell SubsBill Managers about Failed Payments",
+   "default": "1"
+  },
+  {
+   "fieldname": "portal_tab",
+   "fieldtype": "Tab Break",
+   "label": "Pricing Page"
+  },
+  {
+   "fieldname": "allow_signup",
+   "fieldtype": "Check",
+   "label": "Let Website Users Subscribe",
+   "default": "1",
+   "description": "Needs Stripe: the card is saved first, then the subscription starts."
+  },
+  {
+   "fieldname": "pricing_title",
+   "fieldtype": "Data",
+   "label": "Pricing Title",
+   "default": "Simple, transparent pricing"
+  },
+  {
+   "fieldname": "pricing_intro",
+   "fieldtype": "Small Text",
+   "label": "Pricing Intro"
+  },
+  {
+   "fieldname": "cb_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "customer_group",
+   "fieldtype": "Link",
+   "label": "Customer Group for New Customers",
+   "options": "Customer Group"
+  },
+  {
+   "fieldname": "territory",
+   "fieldtype": "Link",
+   "label": "Territory for New Customers",
+   "options": "Territory"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-12 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SaaS Catalog",
+ "name": "SubsBill Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "SubsBill Manager",
+   "read": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1
+  },
+  {
+   "role": "SubsBill User",
+   "read": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

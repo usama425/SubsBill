@@ -1,0 +1,337 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:plan_name",
+ "creation": "2026-12-12 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "plan_name",
+  "product",
+  "item",
+  "is_active",
+  "cb_1",
+  "currency",
+  "billing_interval",
+  "interval_count",
+  "trial_days",
+  "price_section",
+  "usage_type",
+  "pricing_model",
+  "price",
+  "package_size",
+  "cb_2",
+  "meter",
+  "included_units",
+  "setup_fee",
+  "tiers_section",
+  "tiers",
+  "quantity_section",
+  "min_quantity",
+  "cb_3",
+  "max_quantity",
+  "website_section",
+  "show_on_pricing_page",
+  "featured",
+  "display_order",
+  "cb_4",
+  "tagline",
+  "features",
+  "summary_section",
+  "monthly_equivalent",
+  "cb_5",
+  "active_subscriptions"
+ ],
+ "fields": [
+  {
+   "fieldname": "plan_name",
+   "fieldtype": "Data",
+   "label": "Plan Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "in_global_search": 1
+  },
+  {
+   "fieldname": "product",
+   "fieldtype": "Link",
+   "label": "Product",
+   "options": "SaaS Product",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Item",
+   "options": "Item",
+   "description": "Empty means the product's item."
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "billing_interval",
+   "fieldtype": "Select",
+   "label": "Billing Interval",
+   "options": "Day\nWeek\nMonth\nYear",
+   "default": "Month",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "interval_count",
+   "fieldtype": "Int",
+   "label": "Billed Every",
+   "default": "1",
+   "description": "e.g. 3 with Month bills quarterly."
+  },
+  {
+   "fieldname": "trial_days",
+   "fieldtype": "Int",
+   "label": "Free Trial (days)"
+  },
+  {
+   "fieldname": "price_section",
+   "fieldtype": "Section Break",
+   "label": "Price"
+  },
+  {
+   "fieldname": "usage_type",
+   "fieldtype": "Select",
+   "label": "Usage Type",
+   "options": "Licensed\nMetered",
+   "default": "Licensed",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "Licensed: billed in advance for the subscribed quantity. Metered: billed in arrears for the usage reported in the period."
+  },
+  {
+   "fieldname": "pricing_model",
+   "fieldtype": "Select",
+   "label": "Pricing Model",
+   "options": "Flat\nPer Unit\nTiered\nVolume\nPackage",
+   "default": "Flat",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "price",
+   "fieldtype": "Currency",
+   "label": "Price",
+   "options": "currency",
+   "depends_on": "eval:!['Tiered','Volume'].includes(doc.pricing_model)",
+   "description": "Flat: per period. Per Unit: per unit and period. Package: per package of units."
+  },
+  {
+   "fieldname": "package_size",
+   "fieldtype": "Float",
+   "label": "Package Size",
+   "depends_on": "eval:doc.pricing_model=='Package'",
+   "mandatory_depends_on": "eval:doc.pricing_model=='Package'"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "meter",
+   "fieldtype": "Link",
+   "label": "Meter",
+   "options": "SaaS Meter",
+   "depends_on": "eval:doc.usage_type=='Metered'",
+   "mandatory_depends_on": "eval:doc.usage_type=='Metered'"
+  },
+  {
+   "fieldname": "included_units",
+   "fieldtype": "Float",
+   "label": "Included Units",
+   "depends_on": "eval:doc.usage_type=='Metered'",
+   "description": "Units in the price; only the usage above them is billed."
+  },
+  {
+   "fieldname": "setup_fee",
+   "fieldtype": "Currency",
+   "label": "Setup Fee",
+   "options": "currency",
+   "description": "Billed once with the first invoice."
+  },
+  {
+   "fieldname": "tiers_section",
+   "fieldtype": "Section Break",
+   "label": "Tiers",
+   "depends_on": "eval:['Tiered','Volume'].includes(doc.pricing_model)",
+   "description": "Tiered: each tier prices the units that fall in it. Volume: the tier the total reaches prices every unit."
+  },
+  {
+   "fieldname": "tiers",
+   "fieldtype": "Table",
+   "label": "Tiers",
+   "options": "SaaS Price Tier"
+  },
+  {
+   "fieldname": "quantity_section",
+   "fieldtype": "Section Break",
+   "label": "Quantity",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "min_quantity",
+   "fieldtype": "Float",
+   "label": "Min Quantity",
+   "default": "1"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "max_quantity",
+   "fieldtype": "Float",
+   "label": "Max Quantity",
+   "description": "Empty means no limit."
+  },
+  {
+   "fieldname": "website_section",
+   "fieldtype": "Section Break",
+   "label": "Pricing Page",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "show_on_pricing_page",
+   "fieldtype": "Check",
+   "label": "Show On Pricing Page"
+  },
+  {
+   "fieldname": "featured",
+   "fieldtype": "Check",
+   "label": "Highlight on the Pricing Page"
+  },
+  {
+   "fieldname": "display_order",
+   "fieldtype": "Int",
+   "label": "Display Order"
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "tagline",
+   "fieldtype": "Data",
+   "label": "Tagline"
+  },
+  {
+   "fieldname": "features",
+   "fieldtype": "Small Text",
+   "label": "Features",
+   "description": "One per line."
+  },
+  {
+   "fieldname": "summary_section",
+   "fieldtype": "Section Break",
+   "label": "Summary"
+  },
+  {
+   "fieldname": "monthly_equivalent",
+   "fieldtype": "Currency",
+   "label": "Monthly Equivalent",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "Per month; per unit for per-unit prices, the first unit for tiers."
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "active_subscriptions",
+   "fieldtype": "Int",
+   "label": "Active Subscriptions",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-12 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SaaS Catalog",
+ "name": "SaaS Plan",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "SubsBill Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "SubsBill User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
