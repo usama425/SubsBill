@@ -1,0 +1,7 @@
+{% extends "templates/emails/_base.html" %}
+{% block body %}
+<p>{{ _("Hello {0},").format(invoice.customer_name) }}</p>
+<p>{{ _("We could not collect {0} for invoice {1}.").format(amount, invoice.name) }}{% if reason %} <span style="color: #991b1b;">{{ reason }}</span>{% else %}{% endif %}</p>
+<p>{{ _("Please pay it or update your card so your subscription keeps running.") }}</p>
+<p><a href="{{ pay_url }}" style="display: inline-block; background: #0f766e; color: #fff; padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 600;">{{ _("Pay now") }}</a></p>
+{% endblock %}

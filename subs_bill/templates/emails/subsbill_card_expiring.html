@@ -1,0 +1,5 @@
+{% extends "templates/emails/_base.html" %}
+{% block body %}
+<p>{{ _("Hello,") }}</p>
+<p>{{ _("Your card {0} expires at the end of this month.").format(card.title) }} {{ _("Add a new card in your account so your next payment goes through.") }}</p>
+{% endblock %}

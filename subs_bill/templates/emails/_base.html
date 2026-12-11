@@ -1,0 +1,7 @@
+<div style="font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; color: #111827; max-width: 560px; margin: 0 auto; line-height: 1.55;">
+	<div style="font-size: 18px; font-weight: 700; color: #0f766e; margin-bottom: 16px;">{{ brand }}</div>
+	{% block body %}{% endblock %}
+	<p style="color: #6b7280; font-size: 12px; margin-top: 28px;">
+		{{ _("Manage your subscription at") }} <a href="{{ portal_url }}">{{ portal_url }}</a>{% if support_email %}. {{ _("Questions?") }} <a href="mailto:{{ support_email }}">{{ support_email }}</a>{% else %}.{% endif %}
+	</p>
+</div>
