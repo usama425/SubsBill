@@ -1,0 +1,141 @@
+{% extends "templates/web.html" %}
+
+{% macro money(v, c) %}{{ frappe.format(v, {"fieldtype": "Currency", "options": c}) }}{% endmacro %}
+{% macro badge(status) %}<span class="sb-badge {{ {'Active': 'green', 'Trialing': 'blue', 'Past Due': 'orange', 'Cancelled': 'red', 'Paid': 'green', 'Overdue': 'red', 'Unpaid': 'orange'}.get(status, '') }}">{{ _(status) }}</span>{% endmacro %}
+
+{% block page_content %}
+<div class="sb-web">
+	<h1>{{ _("My Subscriptions") }}</h1>
+	{% if welcome %}<div class="sb-alert green">{{ _("Thank you! Your subscription starts as soon as the card is confirmed, usually within a minute.") }}</div>{% else %}{% endif %}
+	{% if card_saved %}<div class="sb-alert green">{{ _("Your card is saved. Open invoices are being charged.") }}</div>{% else %}{% endif %}
+	{% if not subscriptions %}
+	<p>{{ _("You have no subscriptions yet.") }} <a href="/pricing">{{ _("See the plans") }}</a></p>
+	{% else %}{% endif %}
+
+	{% for s in subscriptions %}
+	{% set sub = s.doc %}
+	<div class="sb-card" data-sub="{{ sub.name }}">
+		<div class="sb-row">
+			<div><strong>{{ sub.plan_summary }}</strong> {{ badge(sub.status) }}</div>
+			<div class="sb-muted">{{ sub.name }}</div>
+		</div>
+		{% if sub.status == "Trialing" %}
+		<p>{{ _("Free trial until {0}.").format(frappe.format(sub.trial_end, "Date")) }}</p>
+		{% elif s.live %}
+		<p>{{ _("Current period: {0} to {1}.").format(frappe.format(sub.current_period_start, "Date"), frappe.format(sub.current_period_end, "Date")) }}</p>
+		{% elif sub.status == "Paused" %}
+		<p>{{ _("Paused since {0}.").format(frappe.format(sub.paused_on, "Date")) }}{% if sub.resume_on %} {{ _("Resumes on {0}.").format(frappe.format(sub.resume_on, "Date")) }}{% else %}{% endif %}</p>
+		{% elif sub.ended_on %}
+		<p class="sb-muted">{{ _("Ended on {0}.").format(frappe.format(sub.ended_on, "Date")) }}</p>
+		{% else %}{% endif %}
+		{% if sub.status == "Past Due" %}<div class="sb-alert">{{ _("A payment failed. Pay the open invoice below or update your card.") }}</div>{% else %}{% endif %}
+		{% if sub.cancel_at_period_end %}<div class="sb-alert">{{ _("Cancels on {0}.").format(frappe.format(sub.current_period_end, "Date")) }} <a href="#" class="sb-undo">{{ _("Keep my subscription") }}</a></div>{% else %}{% endif %}
+
+		{% for u in s.usage %}
+		<div style="margin: 10px 0;">
+			<div class="sb-row"><span>{{ u.plan }}</span><span class="sb-muted">{{ "{:,g}".format(u.used) }} {{ u.unit or "" }}{% if u.included %} / {{ "{:,g}".format(u.included) }} {{ _("included") }}{% else %}{% endif %}</span></div>
+			{% if u.included %}<div class="sb-meter"><div style="width: {{ [100, (u.used / u.included * 100)|round(0)]|min }}%;"></div></div>{% else %}{% endif %}
+		</div>
+		{% endfor %}
+
+		{% if s.preview and s.preview.date %}
+		<p>{{ _("Next invoice on {0}: about {1} before taxes.").format(frappe.format(s.preview.date, "Date"), money(s.preview.total, s.preview.currency)) }}</p>
+		{% else %}{% endif %}
+		{% if sub.credit_balance %}<p class="sb-muted">{{ _("Account credit: {0}").format(money(sub.credit_balance, sub.currency)) }}</p>{% else %}{% endif %}
+		<p class="sb-muted">{{ _("Paid with: {0}").format(s.card or _("invoice")) }}</p>
+
+		{% if s.live %}
+		<div class="sb-row" style="justify-content: flex-start; gap: 8px;">
+			{% if s.plans|length > 1 or s.current_licensed %}
+			<select class="form-control sb-plan-select" style="max-width: 220px;">
+				{% for p in s.plans %}<option value="{{ p.name }}" {{ 'selected' if s.current_licensed and p.name == s.current_licensed.plan else '' }}>{{ p.label }}</option>{% endfor %}
+			</select>
+			<input class="form-control sb-qty" type="number" min="1" style="max-width: 90px;" value="{{ (s.current_licensed.quantity if s.current_licensed else 1)|int }}" title="{{ _('Seats') }}">
+			<button class="sb-btn light sb-change">{{ _("Change plan") }}</button>
+			{% else %}{% endif %}
+			<button class="sb-btn light sb-card-btn">{{ _("Update card") }}</button>
+			{% if not sub.cancel_at_period_end %}<button class="sb-btn danger sb-cancel">{{ _("Cancel") }}</button>{% else %}{% endif %}
+		</div>
+		{% else %}{% endif %}
+	</div>
+	{% endfor %}
+
+	{% if invoices %}
+	<h3 style="margin-top: 28px;">{{ _("Invoices") }}</h3>
+	<table class="sb-table">
+		<tr><th>{{ _("Invoice") }}</th><th>{{ _("Date") }}</th><th>{{ _("Period") }}</th><th class="num">{{ _("Total") }}</th><th>{{ _("Status") }}</th><th></th></tr>
+		{% for i in invoices %}
+		<tr>
+			<td><a href="/printview?doctype=Sales%20Invoice&name={{ i.name|urlencode }}&format=SaaS%20Subscription%20Invoice" target="_blank">{{ i.name }}</a></td>
+			<td>{{ frappe.format(i.posting_date, "Date") }}</td>
+			<td>{% if i.saas_period_start %}{{ frappe.format(i.saas_period_start, "Date") }} – {{ frappe.format(i.saas_period_end, "Date") }}{% else %}{% endif %}</td>
+			<td class="num">{{ money(i.grand_total, i.currency) }}</td>
+			<td>{{ badge(i.status) }}</td>
+			<td>{% if i.pay_url %}<a class="sb-btn" style="padding: 4px 12px;" href="{{ i.pay_url }}">{{ _("Pay") }}</a>{% else %}{% endif %}</td>
+		</tr>
+		{% endfor %}
+	</table>
+	{% else %}{% endif %}
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+frappe.ready(() => {
+	const reasons = {{ reasons|tojson }};
+	const sub_of = (el) => $(el).closest("[data-sub]").attr("data-sub");
+	const reload = () => window.location.reload();
+	$(".sb-undo").on("click", function (e) {
+		e.preventDefault();
+		frappe.call({ method: "subs_bill.api.portal_undo_cancel", args: { subscription: sub_of(this) }, callback: reload });
+	});
+	$(".sb-card-btn").on("click", function () {
+		frappe.call({
+			method: "subs_bill.api.portal_card_link",
+			args: { subscription: sub_of(this) },
+			btn: $(this),
+			callback: (r) => r.message && (window.location.href = r.message),
+		});
+	});
+	$(".sb-cancel").on("click", function () {
+		const subscription = sub_of(this);
+		const d = new frappe.ui.Dialog({
+			title: {{ _("Cancel subscription")|tojson }},
+			fields: [
+				{ fieldname: "reason", fieldtype: "Select", label: {{ _("Why are you leaving?")|tojson }}, options: [""].concat(reasons).join("\n") },
+				{ fieldname: "note", fieldtype: "Small Text", label: {{ _("Anything we could do better?")|tojson }} },
+			],
+			primary_action_label: {{ _("Cancel at the end of the period")|tojson }},
+			primary_action(v) {
+				d.hide();
+				frappe.call({ method: "subs_bill.api.portal_cancel", args: { subscription, reason: v.reason, note: v.note }, callback: reload });
+			},
+		});
+		d.show();
+	});
+	$(".sb-change").on("click", function () {
+		const card = $(this).closest("[data-sub]");
+		const args = { subscription: sub_of(this), new_plan: card.find(".sb-plan-select").val(), quantity: card.find(".sb-qty").val() };
+		frappe.call({
+			method: "subs_bill.api.portal_change_preview",
+			args,
+			callback(r) {
+				const p = r.message;
+				const money = (v) => format_currency(v, p.currency);
+				let msg;
+				if (p.effective === "At Period End") {
+					msg = __("The change applies on {0}, when your current period ends. Nothing is charged now.", [frappe.datetime.str_to_user(p.effective_date)]);
+				} else if (p.net_amount > 0) {
+					msg = __("You pay {0} now for the rest of this period (unused time of the old plan is deducted).", [money(p.net_amount)]);
+				} else if (p.net_amount < 0) {
+					msg = __("You get {0} of credit for the unused time; it comes off your next invoices.", [money(-p.net_amount)]);
+				} else {
+					msg = __("The change applies now.");
+				}
+				frappe.confirm(msg, () => frappe.call({ method: "subs_bill.api.portal_change_plan", args, freeze: true, callback: reload }));
+			},
+		});
+	});
+});
+</script>
+{% endblock %}
