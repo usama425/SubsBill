@@ -135,6 +135,9 @@ def ensure_customer(user: str) -> str:
 	frappe.db.set_value(
 		"Customer", customer.name, {"customer_primary_contact": contact.name, "email_id": user}
 	)
+	# ERPNext's Customer role lets the user open their own invoices on the website
+	if frappe.db.exists("Role", "Customer") and "Customer" not in frappe.get_roles(user):
+		frappe.get_doc("User", user).add_roles("Customer")
 	return customer.name
 
 
