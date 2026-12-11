@@ -116,9 +116,35 @@ def _attempt_for(intent: dict) -> str | None:
 
 
 def intent_succeeded(intent: dict):
-	from subs_bill.utils.payments import apply_intent
+	from subs_bill.utils.payments import amount_due, apply_intent
 
 	attempt = _attempt_for(intent)
+	meta = intent.get("metadata") or {}
+	if not attempt and meta.get("invoice") and not meta.get("attempt_recorded"):
+		# the charge outlived the transaction that asked for it: record it now
+		if not frappe.db.exists("Sales Invoice", meta["invoice"]):
+			return
+		si = frappe.get_doc("Sales Invoice", meta["invoice"])
+		if si.docstatus != 1 or amount_due(si) <= 0:
+			return
+		attempt = (
+			frappe.get_doc(
+				{
+					"doctype": "SaaS Payment Attempt",
+					"sales_invoice": si.name,
+					"subscription": si.get("saas_subscription"),
+					"customer": si.customer,
+					"amount": calc.from_minor_units(intent.get("amount") or 0, intent.get("currency")),
+					"currency": si.currency,
+					"status": "Pending",
+					"provider": "Stripe",
+					"attempted_on": now_datetime(),
+					"stripe_payment_intent": intent["id"],
+				}
+			)
+			.insert(ignore_permissions=True)
+			.name
+		)
 	if attempt:
 		apply_intent(attempt, intent)
 

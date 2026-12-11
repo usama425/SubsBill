@@ -34,7 +34,14 @@ def _send(subscription: str, template: str, subject: str, args: dict, reference=
 	}
 	attachments = None
 	if attach_invoice:
-		attachments = [frappe.attach_print("Sales Invoice", attach_invoice, file_name=attach_invoice)]
+		attachments = [
+			frappe.attach_print(
+				"Sales Invoice",
+				attach_invoice,
+				file_name=attach_invoice,
+				print_format="SaaS Subscription Invoice",
+			)
+		]
 	frappe.sendmail(
 		recipients=[recipient],
 		subject=subject,
