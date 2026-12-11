@@ -257,7 +257,7 @@ def unused_credit(sub, day) -> float:
 	"""Credit for the paid days left in the current period (0 in a trial or an unbilled period)."""
 	from subs_bill.utils.billing import period_invoice
 
-	if sub.status not in COUNTS_MRR or not setting("credit_unused_time"):
+	if sub.status not in COUNTS_MRR or not setting("credit_unused_time") or sub.flags.no_credit:
 		return 0.0
 	if not period_invoice(sub.name, sub.current_period_start):
 		return 0.0

@@ -1,0 +1,10 @@
+{% extends "templates/emails/_base.html" %}
+{% block body %}
+<p>{{ _("Hello {0},").format(sub.customer_name) }}</p>
+{% if sub.cancel_at_period_end %}
+<p>{{ _("Your subscription will end on {0}. You can keep using it until then, and undo the cancellation from your account.").format(frappe.format(sub.current_period_end, "Date")) }}</p>
+{% else %}
+<p>{{ _("Your subscription ended on {0}.").format(frappe.format(sub.ended_on, "Date")) }}{% if sub.credit_balance %} {{ _("Your unused credit of {0} stays on your account.").format(frappe.format(sub.credit_balance, {"fieldtype": "Currency", "options": sub.currency})) }}{% else %}{% endif %}</p>
+{% endif %}
+<p>{{ _("We are sorry to see you go. You are welcome back any time.") }}</p>
+{% endblock %}
