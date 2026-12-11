@@ -1,0 +1,55 @@
+{
+ "app": "subs_bill",
+ "creation": "2026-12-12 10:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Dock",
+ "idx": 0,
+ "modified": "2026-12-12 10:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "subs_bill",
+ "owner": "Administrator",
+ "standard": 1,
+ "user": "",
+ "items": [
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "house",
+   "link_to": "SaaS Subscriptions",
+   "title": "Home"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "package",
+   "link_to": "SaaS Catalog",
+   "title": "Catalog"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "receipt",
+   "link_to": "SaaS Billing",
+   "title": "Billing"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "credit-card",
+   "link_to": "SaaS Payments",
+   "title": "Payments"
+  },
+  {
+   "added": 0,
+   "hidden": 0,
+   "link_type": "Sidebar",
+   "icon": "chart-line",
+   "link_to": "SaaS Metrics",
+   "title": "Metrics"
+  }
+ ]
+}
