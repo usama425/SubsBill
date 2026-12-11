@@ -1,0 +1,446 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-12 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "customer",
+  "customer_name",
+  "status",
+  "cb_1",
+  "plan_summary",
+  "currency",
+  "start_date",
+  "cb_2",
+  "mrr",
+  "next_invoice_date",
+  "billing_email",
+  "items_section",
+  "items",
+  "upcoming_section",
+  "upcoming_html",
+  "period_section",
+  "current_period_start",
+  "current_period_end",
+  "trial_end",
+  "cb_3",
+  "billing_interval",
+  "interval_count",
+  "anchor_day",
+  "payment_section",
+  "collection_method",
+  "payment_method",
+  "dunning_policy",
+  "cb_4",
+  "coupon",
+  "coupon_cycles_used",
+  "credit_balance",
+  "cancel_section",
+  "cancel_at_period_end",
+  "cancelled_on",
+  "ended_on",
+  "cb_5",
+  "cancellation_reason",
+  "cancellation_note",
+  "pause_section",
+  "paused_on",
+  "cb_6",
+  "resume_on",
+  "more_section",
+  "source",
+  "had_mrr",
+  "cb_7",
+  "remarks"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "SUB-.#####",
+   "reqd": 1,
+   "hidden": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "default": "SUB-.#####"
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "in_global_search": 1
+  },
+  {
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "label": "Customer Name",
+   "fetch_from": "customer.customer_name",
+   "in_list_view": 1,
+   "in_global_search": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nIncomplete\nTrialing\nActive\nPast Due\nPaused\nCancelled\nEnded",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "bold": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "plan_summary",
+   "fieldtype": "Data",
+   "label": "Plans",
+   "read_only": 1,
+   "in_list_view": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start Date",
+   "reqd": 1,
+   "default": "Today"
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mrr",
+   "fieldtype": "Currency",
+   "label": "MRR",
+   "options": "currency",
+   "read_only": 1,
+   "bold": 1,
+   "in_list_view": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "next_invoice_date",
+   "fieldtype": "Date",
+   "label": "Next Invoice Date",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "billing_email",
+   "fieldtype": "Data",
+   "label": "Billing Email",
+   "options": "Email",
+   "description": "Invoices and receipts go here. Empty means the customer contact."
+  },
+  {
+   "fieldname": "items_section",
+   "fieldtype": "Section Break",
+   "label": "Plans"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Items",
+   "options": "SaaS Subscription Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "upcoming_section",
+   "fieldtype": "Section Break",
+   "label": "Next Invoice",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "upcoming_html",
+   "fieldtype": "HTML",
+   "label": "Upcoming Html"
+  },
+  {
+   "fieldname": "period_section",
+   "fieldtype": "Section Break",
+   "label": "Current Period"
+  },
+  {
+   "fieldname": "current_period_start",
+   "fieldtype": "Date",
+   "label": "Current Period Start",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "current_period_end",
+   "fieldtype": "Date",
+   "label": "Current Period End",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "trial_end",
+   "fieldtype": "Date",
+   "label": "Trial End",
+   "no_copy": 1,
+   "description": "Set from the plan when the subscription starts; change it to extend a trial."
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "billing_interval",
+   "fieldtype": "Select",
+   "label": "Billing Interval",
+   "options": "Day\nWeek\nMonth\nYear",
+   "read_only": 1
+  },
+  {
+   "fieldname": "interval_count",
+   "fieldtype": "Int",
+   "label": "Interval Count",
+   "read_only": 1
+  },
+  {
+   "fieldname": "anchor_day",
+   "fieldtype": "Int",
+   "label": "Billing Day",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "payment_section",
+   "fieldtype": "Section Break",
+   "label": "Payment"
+  },
+  {
+   "fieldname": "collection_method",
+   "fieldtype": "Select",
+   "label": "Collection Method",
+   "options": "Charge Card\nSend Invoice",
+   "default": "Send Invoice",
+   "description": "Charge Card needs Stripe and a saved card."
+  },
+  {
+   "fieldname": "payment_method",
+   "fieldtype": "Link",
+   "label": "Payment Method",
+   "options": "SaaS Payment Method",
+   "depends_on": "eval:doc.collection_method=='Charge Card'"
+  },
+  {
+   "fieldname": "dunning_policy",
+   "fieldtype": "Link",
+   "label": "Dunning Policy",
+   "options": "SaaS Dunning Policy",
+   "description": "Empty means the default policy."
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "coupon",
+   "fieldtype": "Link",
+   "label": "Coupon",
+   "options": "SaaS Coupon"
+  },
+  {
+   "fieldname": "coupon_cycles_used",
+   "fieldtype": "Int",
+   "label": "Invoices with the Coupon",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "credit_balance",
+   "fieldtype": "Currency",
+   "label": "Customer Credit",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1,
+   "description": "Comes off the next invoices."
+  },
+  {
+   "fieldname": "cancel_section",
+   "fieldtype": "Section Break",
+   "label": "Cancellation",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "cancel_at_period_end",
+   "fieldtype": "Check",
+   "label": "Cancel At Period End",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cancelled_on",
+   "fieldtype": "Date",
+   "label": "Cancelled On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "ended_on",
+   "fieldtype": "Date",
+   "label": "Ended On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cancellation_reason",
+   "fieldtype": "Link",
+   "label": "Cancellation Reason",
+   "options": "SaaS Cancellation Reason",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cancellation_note",
+   "fieldtype": "Small Text",
+   "label": "Cancellation Note",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "pause_section",
+   "fieldtype": "Section Break",
+   "label": "Pause",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "paused_on",
+   "fieldtype": "Date",
+   "label": "Paused On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_6",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "resume_on",
+   "fieldtype": "Date",
+   "label": "Resume On",
+   "no_copy": 1,
+   "description": "Resumes by itself on this day."
+  },
+  {
+   "fieldname": "more_section",
+   "fieldtype": "Section Break",
+   "label": "More",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Select",
+   "label": "Source",
+   "options": "Desk\nPortal\nAPI",
+   "default": "Desk"
+  },
+  {
+   "fieldname": "had_mrr",
+   "fieldtype": "Check",
+   "label": "Had MRR",
+   "hidden": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-12-12 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SaaS Subscriptions",
+ "name": "SaaS Subscription",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "SubsBill Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1
+  },
+  {
+   "role": "SubsBill User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "search_fields": "customer_name,status,plan_summary",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "customer_name",
+ "track_changes": 1
+}

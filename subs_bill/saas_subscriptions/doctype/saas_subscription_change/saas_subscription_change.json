@@ -1,0 +1,374 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-12 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "subscription",
+  "customer",
+  "currency",
+  "change_type",
+  "cb_1",
+  "status",
+  "effective",
+  "effective_date",
+  "what_section",
+  "current_plan",
+  "current_quantity",
+  "cb_2",
+  "new_plan",
+  "new_quantity",
+  "proration_section",
+  "proration_handling",
+  "period_start",
+  "period_end",
+  "proration_factor",
+  "cb_3",
+  "credit_amount",
+  "charge_amount",
+  "net_amount",
+  "mrr_section",
+  "old_mrr",
+  "new_mrr",
+  "cb_4",
+  "mrr_change",
+  "result_section",
+  "sales_invoice",
+  "pending_charge",
+  "cb_5",
+  "credit_entry",
+  "applied_on",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "SCH-.#####",
+   "reqd": 1,
+   "hidden": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "default": "SCH-.#####"
+  },
+  {
+   "fieldname": "subscription",
+   "fieldtype": "Link",
+   "label": "Subscription",
+   "options": "SaaS Subscription",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "fetch_from": "subscription.customer",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "fetch_from": "subscription.currency",
+   "hidden": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "change_type",
+   "fieldtype": "Select",
+   "label": "Change Type",
+   "options": "Change Plan\nChange Quantity\nAdd Plan\nRemove Plan",
+   "default": "Change Plan",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "cb_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nScheduled\nApplied\nCancelled",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "effective",
+   "fieldtype": "Select",
+   "label": "Effective",
+   "options": "\nImmediately\nAt Period End",
+   "description": "Empty: upgrades now, downgrades as the settings say."
+  },
+  {
+   "fieldname": "effective_date",
+   "fieldtype": "Date",
+   "label": "Effective Date",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "what_section",
+   "fieldtype": "Section Break",
+   "label": "Change"
+  },
+  {
+   "fieldname": "current_plan",
+   "fieldtype": "Link",
+   "label": "Current Plan",
+   "options": "SaaS Plan",
+   "depends_on": "eval:doc.change_type!='Add Plan'",
+   "mandatory_depends_on": "eval:doc.change_type!='Add Plan'",
+   "description": "The plan on the subscription to change or remove."
+  },
+  {
+   "fieldname": "current_quantity",
+   "fieldtype": "Float",
+   "label": "Current Quantity",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "new_plan",
+   "fieldtype": "Link",
+   "label": "New Plan",
+   "options": "SaaS Plan",
+   "depends_on": "eval:['Change Plan','Add Plan'].includes(doc.change_type)",
+   "mandatory_depends_on": "eval:['Change Plan','Add Plan'].includes(doc.change_type)"
+  },
+  {
+   "fieldname": "new_quantity",
+   "fieldtype": "Float",
+   "label": "New Quantity",
+   "depends_on": "eval:doc.change_type!='Remove Plan'",
+   "description": "Empty keeps the current quantity."
+  },
+  {
+   "fieldname": "proration_section",
+   "fieldtype": "Section Break",
+   "label": "Proration"
+  },
+  {
+   "fieldname": "proration_handling",
+   "fieldtype": "Select",
+   "label": "Charge the Difference",
+   "options": "\nInvoice Immediately\nAdd to Next Invoice\nNone",
+   "description": "Empty means the settings. Credits always go to the customer credit balance."
+  },
+  {
+   "fieldname": "period_start",
+   "fieldtype": "Date",
+   "label": "Period Start",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "period_end",
+   "fieldtype": "Date",
+   "label": "Period End",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "proration_factor",
+   "fieldtype": "Float",
+   "label": "Share of the Period Left",
+   "read_only": 1,
+   "no_copy": 1,
+   "precision": "4"
+  },
+  {
+   "fieldname": "cb_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "credit_amount",
+   "fieldtype": "Currency",
+   "label": "Credit for Unused Time",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "charge_amount",
+   "fieldtype": "Currency",
+   "label": "Charge for the Rest of the Period",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "net_amount",
+   "fieldtype": "Currency",
+   "label": "Net Amount",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "mrr_section",
+   "fieldtype": "Section Break",
+   "label": "MRR"
+  },
+  {
+   "fieldname": "old_mrr",
+   "fieldtype": "Currency",
+   "label": "MRR Before",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "new_mrr",
+   "fieldtype": "Currency",
+   "label": "MRR After",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mrr_change",
+   "fieldtype": "Currency",
+   "label": "MRR Change",
+   "options": "currency",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "result_section",
+   "fieldtype": "Section Break",
+   "label": "Result"
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "options": "Sales Invoice",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "pending_charge",
+   "fieldtype": "Link",
+   "label": "Pending Charge",
+   "options": "SaaS Pending Charge",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "cb_5",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "credit_entry",
+   "fieldtype": "Link",
+   "label": "Credit Entry",
+   "options": "SaaS Credit Entry",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "applied_on",
+   "fieldtype": "Date",
+   "label": "Applied On",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "SaaS Subscription Change",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-12 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SaaS Subscriptions",
+ "name": "SaaS Subscription Change",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "SubsBill Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "SubsBill User",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "write": 1,
+   "create": 1,
+   "submit": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}
