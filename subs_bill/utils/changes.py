@@ -123,7 +123,6 @@ def apply(change, day=None):
 	"""Change the subscription's lines, then charge or credit the proration."""
 	from subs_bill.utils.billing import invoice_lines, proration_line
 	from subs_bill.utils.credits import add_entry
-	from subs_bill.utils.payments import collect
 	from subs_bill.utils.subscriptions import _save
 
 	day = getdate(day or get_today())
@@ -148,9 +147,7 @@ def apply(change, day=None):
 	if net > 0 and handling == "Invoice Immediately":
 		line = proration_line(sub, change, net, day)
 		invoice = invoice_lines(sub, [line], "Plan Change", day, getdate(sub.current_period_end))
-		updates["sales_invoice"] = invoice
-		if invoice:
-			collect(invoice)
+		updates["sales_invoice"] = invoice  # charged or emailed by the Sales Invoice on_submit hook
 	elif net > 0 and handling == "Add to Next Invoice":
 		charge = frappe.get_doc(
 			{
