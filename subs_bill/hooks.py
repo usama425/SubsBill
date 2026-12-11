@@ -20,3 +20,25 @@ add_to_apps_screen = [
 app_include_css = "/assets/subs_bill/css/subs_bill.css"
 app_include_js = "/assets/subs_bill/js/subs_bill.js"
 web_include_css = "/assets/subs_bill/css/subs_bill_web.css"
+
+# Installation
+after_install = "subs_bill.install.after_install"
+after_migrate = "subs_bill.install.after_migrate"
+before_uninstall = "subs_bill.install.before_uninstall"
+before_tests = "subs_bill.install.before_tests"
+
+doc_events = {
+	"Sales Invoice": {
+		"on_submit": "subs_bill.utils.erpnext.on_invoice_submit",
+		"on_cancel": "subs_bill.utils.erpnext.on_invoice_cancel",
+		"on_trash": "subs_bill.utils.erpnext.on_invoice_trash",
+	},
+	"Payment Entry": {"on_submit": "subs_bill.utils.erpnext.on_payment_submit"},
+}
+
+# The usage ledger and payment attempts point at invoices; they must not block deleting a cancelled one
+ignore_links_on_delete = ["SaaS Usage Record", "SaaS Payment Attempt", "SaaS Credit Entry"]
+
+scheduler_events = {
+	"daily": ["subs_bill.tasks.daily"],
+}
