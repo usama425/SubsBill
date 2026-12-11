@@ -1,0 +1,6 @@
+{% extends "templates/emails/_base.html" %}
+{% block body %}
+<p>{{ _("Hello {0},").format(invoice.customer_name) }}</p>
+<p>{{ _("We received {0} for invoice {1}. Thank you!").format(paid, invoice.name) }}</p>
+{% if period %}<p style="color: #6b7280;">{{ _("Billing period: {0}").format(period) }}</p>{% else %}{% endif %}
+{% endblock %}

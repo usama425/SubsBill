@@ -1,0 +1,7 @@
+{% extends "templates/emails/_base.html" %}
+{% block body %}
+<p>{{ _("Hello {0},").format(sub.customer_name) }}</p>
+<p>{{ _("Your yearly subscription ({0}) renews on {1}.").format(sub.plan_summary, frappe.format(sub.next_invoice_date, "Date")) }}</p>
+{% if preview.total %}<p>{{ _("The renewal will be {0} before taxes.").format(frappe.format(preview.total, {"fieldtype": "Currency", "options": preview.currency})) }}</p>{% else %}{% endif %}
+<p>{{ _("To change or cancel, visit your account before that day.") }}</p>
+{% endblock %}

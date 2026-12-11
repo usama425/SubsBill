@@ -1,0 +1,7 @@
+{% extends "templates/emails/_base.html" %}
+{% block body %}
+<p>{{ _("Hello {0},").format(sub.customer_name) }}</p>
+<p>{{ _("Your free trial of {0} ends on {1}.").format(sub.plan_summary, frappe.format(sub.trial_end, "Date")) }}</p>
+{% if preview.total %}<p>{{ _("Your first invoice will be {0} before taxes.").format(frappe.format(preview.total, {"fieldtype": "Currency", "options": preview.currency})) }}</p>{% else %}{% endif %}
+{% if has_card %}<p>{{ _("We will charge your saved card. Nothing else to do.") }}</p>{% else %}<p>{{ _("Add a card in your account to keep going without interruption.") }}</p>{% endif %}
+{% endblock %}
