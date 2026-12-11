@@ -393,3 +393,35 @@ def access_key(secret: str, *parts) -> str:
 	"""Short HMAC used in links sent by email (pay an invoice, manage a subscription)."""
 	message = "|".join(str(p) for p in parts).encode()
 	return hmac.new(secret.encode(), message, hashlib.sha256).hexdigest()[:32]
+
+
+# ---------------------------------------------------------------- MRR from the movement ledger
+def customer_mrr(movements, day: date) -> dict:
+	"""MRR per customer on `day`, summed from movements [{posting_date, customer, amount}]."""
+	out: dict[str, float] = {}
+	for m in movements:
+		if m["posting_date"] <= day:
+			out[m["customer"]] = out.get(m["customer"], 0.0) + float(m["amount"] or 0)
+	return {k: money(v) for k, v in out.items() if money(v) > 0}
+
+
+def period_summary(movements, start: date, end: date) -> dict:
+	"""Bridge and headline metrics for [start, end] from the full movement ledger."""
+	movements = list(movements)
+	before = customer_mrr(movements, start - timedelta(days=1))
+	after = customer_mrr(movements, end)
+	inside = [m for m in movements if start <= m["posting_date"] <= end]
+	start_mrr = sum(before.values())
+	bridge = mrr_bridge(start_mrr, inside)
+	churned = len([c for c in before if c not in after])
+	metrics = saas_metrics(start_mrr, bridge["End"], len(before), len(after), churned, bridge)
+	return {
+		"start": start,
+		"end": end,
+		"start_customers": len(before),
+		"end_customers": len(after),
+		"churned_customers": churned,
+		"new_customers": len([c for c in after if c not in before]),
+		"bridge": bridge,
+		**metrics,
+	}

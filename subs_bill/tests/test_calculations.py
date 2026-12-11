@@ -259,3 +259,26 @@ class TestStripe(UnitTestCase):
 		self.assertEqual(calc.access_key("s", "SINV-1"), calc.access_key("s", "SINV-1"))
 		self.assertNotEqual(calc.access_key("s", "SINV-1"), calc.access_key("s", "SINV-2"))
 		self.assertEqual(len(calc.access_key("s", 1)), 32)
+
+
+class TestLedger(UnitTestCase):
+	MOVES = [
+		{"posting_date": date(2026, 1, 10), "customer": "A", "amount": 100, "movement_type": "New"},
+		{"posting_date": date(2026, 1, 20), "customer": "B", "amount": 50, "movement_type": "New"},
+		{"posting_date": date(2026, 2, 5), "customer": "A", "amount": 40, "movement_type": "Expansion"},
+		{"posting_date": date(2026, 2, 12), "customer": "B", "amount": -50, "movement_type": "Churn"},
+		{"posting_date": date(2026, 2, 20), "customer": "C", "amount": 30, "movement_type": "New"},
+	]
+
+	def test_customer_mrr_as_of(self):
+		self.assertEqual(calc.customer_mrr(self.MOVES, date(2026, 1, 31)), {"A": 100.0, "B": 50.0})
+		self.assertEqual(calc.customer_mrr(self.MOVES, date(2026, 2, 28)), {"A": 140.0, "C": 30.0})
+
+	def test_period_summary(self):
+		feb = calc.period_summary(self.MOVES, date(2026, 2, 1), date(2026, 2, 28))
+		self.assertEqual(feb["bridge"]["Start"], 150.0)
+		self.assertEqual(feb["bridge"]["End"], 170.0)
+		self.assertEqual((feb["start_customers"], feb["end_customers"]), (2, 2))
+		self.assertEqual((feb["churned_customers"], feb["new_customers"]), (1, 1))
+		self.assertEqual(feb["customer_churn_rate"], 50.0)
+		self.assertEqual(feb["net_revenue_retention"], 93.33)
