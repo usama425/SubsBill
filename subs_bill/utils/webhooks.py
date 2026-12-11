@@ -10,7 +10,7 @@ from frappe.utils import cint, now_datetime
 
 from subs_bill.utils import calculations as calc
 from subs_bill.utils import stripe
-from subs_bill.utils.settings import password
+from subs_bill.utils.settings import password, today
 
 
 def receive(payload: bytes, signature: str | None) -> dict:
@@ -78,6 +78,7 @@ def checkout_completed(session: dict):
 		use_card(subscription, card)
 		sub = frappe.get_doc("SaaS Subscription", subscription)
 		if sub.status == "Incomplete":
+			sub.start_date = today()  # the subscription starts when the card is in
 			activate(sub)
 		else:
 			retry_open_invoices(subscription)
