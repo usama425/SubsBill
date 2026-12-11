@@ -4,12 +4,17 @@ from contextlib import contextmanager
 
 import frappe
 from frappe import _
-from frappe.utils import cint, flt, get_url
+from frappe.utils import cint, flt, get_url, getdate, nowdate
 
 SETTINGS = "SubsBill Settings"
 
 # Where the desk lives: /app before Frappe v16
 DESK = "/app"
+
+
+def today():
+	"""Today, or the day a simulation (demo data, tests) has set in frappe.flags.subs_bill_today."""
+	return getdate(frappe.flags.subs_bill_today or nowdate())
 
 
 def get_settings():
