@@ -10,7 +10,7 @@ from frappe import _
 from frappe.utils import add_days, flt, getdate
 
 from subs_bill.utils import calculations as calc
-from subs_bill.utils.catalog import coupon_discount, get_plan, line_amount, line_mrr
+from subs_bill.utils.catalog import get_plan, line_amount, line_mrr, recurring_coupon_discount
 from subs_bill.utils.settings import setting
 from subs_bill.utils.settings import today as get_today
 from subs_bill.utils.subscriptions import COUNTS_MRR, LIVE
@@ -40,7 +40,7 @@ def _mrr_after(sub, change) -> float:
 	if new:
 		lines[new[0]] = (new[1], new[2])
 	subtotal = calc.money(sum(line_mrr(p, line_amount(p, q, u)) for p, (q, u) in lines.items()))
-	return calc.money(subtotal - coupon_discount(sub.coupon, sub.coupon_cycles_used, subtotal))
+	return calc.money(subtotal - recurring_coupon_discount(sub.coupon, sub.coupon_cycles_used, subtotal))
 
 
 def prepare(change):

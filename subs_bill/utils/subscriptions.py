@@ -14,6 +14,7 @@ from subs_bill.utils.catalog import (
 	get_plan,
 	line_amount,
 	line_mrr,
+	recurring_coupon_discount,
 	redeem_coupon,
 	refresh_plan_counts,
 )
@@ -128,9 +129,9 @@ def recurring_after_coupon(sub) -> float:
 
 
 def monthly_recurring(sub) -> float:
-	"""MRR of the plans, net of a coupon that still applies to the next invoice (metered usage excluded)."""
+	"""MRR of the plans, net of a recurring coupon that still applies (metered usage and one-time coupons excluded)."""
 	subtotal = calc.money(sum(flt(r.mrr) for r in sub.items))
-	return calc.money(subtotal - coupon_discount(sub.coupon, sub.coupon_cycles_used, subtotal))
+	return calc.money(subtotal - recurring_coupon_discount(sub.coupon, sub.coupon_cycles_used, subtotal))
 
 
 def after_save(sub):

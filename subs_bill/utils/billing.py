@@ -420,6 +420,11 @@ def lifecycle_jobs(day) -> list[dict]:
 def run_billing(run: str | None = None, day=None, triggered_by: str = "Scheduler") -> str:
 	"""Bill everything due, one subscription at a time; an error rolls back that subscription only."""
 	day = getdate(day or get_today())
+	if not run and triggered_by == "Scheduler" and not due_subscriptions(day):
+		# nothing to bill: run the lifecycle jobs without filling the list with empty runs
+		lifecycle_jobs(day)
+		_commit()
+		return None
 	if run:
 		doc = frappe.get_doc("SaaS Billing Run", run)
 		day = getdate(doc.run_date)
