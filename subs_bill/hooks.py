@@ -49,3 +49,5 @@ scheduler_events = {
 portal_menu_items = [
 	{"title": "My Subscriptions", "route": "/my-subscriptions", "role": "Customer"},
 ]
+
+jinja = {"methods": ["subs_bill.utils.emails.pay_url:subs_bill_pay_url"]}
