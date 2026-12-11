@@ -8,8 +8,8 @@ from frappe.utils import cint, flt, get_url
 
 SETTINGS = "SubsBill Settings"
 
-# Where the desk lives: /desk from Frappe v16, /app before
-DESK = "/desk"
+# Where the desk lives: /app before Frappe v16
+DESK = "/app"
 
 
 def get_settings():

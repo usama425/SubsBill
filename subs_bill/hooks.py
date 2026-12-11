@@ -11,7 +11,7 @@ add_to_apps_screen = [
 		"name": "subs_bill",
 		"logo": "/assets/subs_bill/images/subsbill-logo.svg",
 		"title": "SubsBill",
-		"route": "/desk/subsbill",
+		"route": "/app/subsbill",
 		"has_permission": "subs_bill.utils.roles.has_app_permission",
 	}
 ]
