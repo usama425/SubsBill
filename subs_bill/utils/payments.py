@@ -82,9 +82,8 @@ def charge_invoice(sales_invoice: str, dunning_case: str | None = None) -> str |
 	if card.status != "Active":
 		fail(attempt, "card_unusable", _("The saved card is {0}.").format(_(card.status)))
 		return attempt.name
-	# the attempt must exist before Stripe is asked, so its webhook can always find it
-	if not frappe.flags.in_test:
-		frappe.db.commit()
+	# No commit here: callers roll back to savepoints. If this transaction is lost after Stripe charged
+	# the card, the payment_intent.succeeded webhook still records the payment from its metadata.
 	try:
 		intent = stripe.charge(
 			due,

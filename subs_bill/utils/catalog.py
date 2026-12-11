@@ -137,6 +137,13 @@ def coupon_discount(code: str | None, cycles_used: int, subtotal: float) -> floa
 	return calc.coupon_discount(subtotal, c.discount_type, value)
 
 
+def recurring_coupon_discount(code: str | None, cycles_used: int, subtotal: float) -> float:
+	"""Discount that counts against MRR: repeating and forever coupons only (a one-time coupon is not recurring)."""
+	if not code or frappe.get_cached_value("SaaS Coupon", code, "duration") == "Once":
+		return 0.0
+	return coupon_discount(code, cycles_used, subtotal)
+
+
 def redeem_coupon(code: str):
 	frappe.db.sql("update `tabSaaS Coupon` set times_redeemed = times_redeemed + 1 where name = %s", code)
 
