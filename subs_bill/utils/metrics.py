@@ -10,7 +10,7 @@ import frappe
 from frappe.utils import flt, getdate, nowdate
 
 from subs_bill.utils import calculations as calc
-from subs_bill.utils.settings import get_company, request_cache
+from subs_bill.utils.settings import get_company, request_cache, today
 
 LIVE = ("Trialing", "Active", "Past Due")
 
@@ -36,7 +36,7 @@ def record_mrr_change(sub, before: float, after: float, ever_paid: bool):
 	movement = calc.classify_mrr_change(before, after, ever_paid)
 	if not movement:
 		return None
-	day = getdate(sub.flags.mrr_date or nowdate())
+	day = getdate(sub.flags.mrr_date or today())
 	rate = exchange_rate(sub.currency, day)
 	source = sub.flags.mrr_source or ("SaaS Subscription", sub.name)
 	doc = frappe.get_doc(
@@ -99,7 +99,7 @@ def monthly_summaries(from_date, to_date) -> list[dict]:
 
 def take_snapshot(day=None) -> str:
 	"""Store today's MRR, counts and trailing 30-day metrics (one snapshot per day, replaced on rerun)."""
-	day = getdate(day or nowdate())
+	day = getdate(day or today())
 	s = calc.period_summary(movements(until=day), day - timedelta(days=29), day)
 	counts = dict(
 		frappe.db.sql(
