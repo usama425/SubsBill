@@ -1,0 +1,51 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-12 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "up_to",
+  "unit_price",
+  "flat_fee"
+ ],
+ "fields": [
+  {
+   "fieldname": "up_to",
+   "fieldtype": "Float",
+   "label": "Up To (units)",
+   "in_list_view": 1,
+   "description": "Empty for the last tier: and above.",
+   "columns": 3
+  },
+  {
+   "fieldname": "unit_price",
+   "fieldtype": "Currency",
+   "label": "Unit Price",
+   "options": "currency",
+   "in_list_view": 1,
+   "columns": 4
+  },
+  {
+   "fieldname": "flat_fee",
+   "fieldtype": "Currency",
+   "label": "Flat Fee",
+   "options": "currency",
+   "in_list_view": 1,
+   "columns": 3
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-12 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "SaaS Catalog",
+ "name": "SaaS Price Tier",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
