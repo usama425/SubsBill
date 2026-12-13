@@ -1,0 +1,57 @@
+name: Bug report
+description: Something in SubsBill does not work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to report this. Please fill in as much as you can.
+  - type: dropdown
+    id: branch
+    attributes:
+      label: SubsBill branch
+      options:
+        - version-16
+        - version-15
+        - version-14
+    validations:
+      required: true
+  - type: input
+    id: frappe
+    attributes:
+      label: Frappe version
+      description: Output of `bench version` for frappe.
+      placeholder: "16.0.0"
+    validations:
+      required: true
+  - type: input
+    id: erpnext
+    attributes:
+      label: ERPNext version
+      description: Output of `bench version` for erpnext.
+      placeholder: "16.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to ...
+        2. Click ...
+        3. See error
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: Include the full traceback from the Error Log if there is one.
+      render: shell
+    validations:
+      required: true
