@@ -149,7 +149,7 @@ def redeem_coupon(code: str):
 
 
 def refresh_plan_counts(plans):
-	for plan in set(p for p in plans if p):
+	for plan in {p for p in plans if p}:
 		count = frappe.db.sql(
 			"""select count(distinct s.name) from `tabSaaS Subscription` s
 			join `tabSaaS Subscription Item` i on i.parent = s.name and i.parenttype = 'SaaS Subscription'
