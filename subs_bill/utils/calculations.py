@@ -220,7 +220,7 @@ def classify_mrr_change(before: float, after: float, ever_paid: bool) -> str | N
 
 def mrr_bridge(start_mrr: float, movements) -> dict:
 	"""Sum movements [{movement_type, amount}] into a bridge from start to end MRR."""
-	out = {k: 0.0 for k in ("New", "Expansion", "Reactivation", "Contraction", "Churn")}
+	out = dict.fromkeys(("New", "Expansion", "Reactivation", "Contraction", "Churn"), 0.0)
 	for m in movements or ():
 		out[m["movement_type"]] = out.get(m["movement_type"], 0.0) + float(m["amount"] or 0)
 	out = {k: money(v) for k, v in out.items()}

@@ -138,7 +138,7 @@ def customer(name="SB Test Customer") -> str:
 
 def new_sub(plans, day, coupon=None, cust=None):
 	set_day(day)
-	doc = frappe.get_doc(
+	return frappe.get_doc(
 		{
 			"doctype": "SaaS Subscription",
 			"customer": customer(cust or "SB Test Customer"),
@@ -148,7 +148,6 @@ def new_sub(plans, day, coupon=None, cust=None):
 			"items": [{"plan": p, "quantity": q} for p, q in plans],
 		}
 	).insert()
-	return doc
 
 
 def invoices(sub) -> list:
