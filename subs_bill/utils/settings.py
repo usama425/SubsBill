@@ -64,7 +64,9 @@ def desk_url(path: str = "", full: bool = False) -> str:
 
 
 def settings_link() -> str:
-	return '<a href="{0}">{1}</a>'.format(desk_url("subsbill-settings"), _("SubsBill Settings"))
+	url = desk_url("subsbill-settings")
+	label = _("SubsBill Settings")
+	return f'<a href="{url}">{label}</a>'
 
 
 def brand_name() -> str:
