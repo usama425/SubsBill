@@ -12,6 +12,11 @@ dependencies = [
     # "frappe~=14.0.0" # Installed and managed by bench.
 ]
 
+[project.urls]
+Homepage = "https://github.com/usama425/SubsBill"
+Repository = "https://github.com/usama425/SubsBill"
+Issues = "https://github.com/usama425/SubsBill/issues"
+
 [build-system]
 requires = ["flit_core >=3.4,<4"]
 build-backend = "flit_core.buildapi"
